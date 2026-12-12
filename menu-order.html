@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Quick Bites Express - Menu / Order</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+<!-- Chapter 10: external JavaScript file -->
+<script type="text/javascript" src="order.js"></script>
+</head>
+<body>
+<div id="wrapper">
+
+<div class="center" id="top">
+  <a href="home.html"><img src="../Images/logo.png" alt="Quick Bites Express logo" width="110" height="110"></a>
+</div>
+<h1>Menu / Order</h1>
+
+<div id="nav">
+  <a href="home.html">Home</a> |
+  <a href="history.html">History of Business</a> |
+  <a href="menu-order.html">Menu / Order</a> |
+  <a href="location.html">Location / Contact</a> |
+  <a href="social.html">Social Media</a>
+</div>
+
+<!-- Chapter 3: in-page links that jump between sections -->
+<p class="center"><b>Jump to:</b>
+  <a href="#burgers">Burgers &amp; Sandwiches</a> |
+  <a href="#sides">Sides</a> |
+  <a href="#drinks">Drinks</a> |
+  <a href="#desserts">Desserts</a> |
+  <a href="#order">Order Now</a>
+</p>
+
+<!-- Chapter 5: table with pictures, caption, colspan -->
+<table class="menu">
+  <caption>Our Menu</caption>
+
+  <tr><th colspan="4" id="burgers">Burgers &amp; Sandwiches</th></tr>
+  <tr>
+    <td><img class="photo" src="../Images/burger.jpg" alt="Cheeseburger" width="110"></td>
+    <td><b>Cheeseburger</b></td>
+    <td>Beef patty, cheese, lettuce, tomato and onion.</td>
+    <td>$5.99</td>
+  </tr>
+  <tr>
+    <td><img class="photo" src="../Images/chicken-sandwich.jpg" alt="Chicken sandwich" width="110"></td>
+    <td><b>Chicken Sandwich</b></td>
+    <td>Crispy chicken, pickles and spicy sauce.</td>
+    <td>$6.49</td>
+  </tr>
+  <tr>
+    <td><img class="photo" src="../Images/hotdog.jpg" alt="Hot dog" width="110"></td>
+    <td><b>Hot Dog</b></td>
+    <td>All-beef hot dog with mustard.</td>
+    <td>$3.99</td>
+  </tr>
+
+  <tr><th colspan="4" id="sides">Sides <a href="#top" style="color:white; font-size:12px;">(back to top)</a></th></tr>
+  <tr>
+    <td><img class="photo" src="../Images/fries.jpg" alt="French fries" width="110"></td>
+    <td><b>French Fries</b></td>
+    <td>Golden and crispy, lightly salted.</td>
+    <td>$2.49</td>
+  </tr>
+  <tr>
+    <td><img class="photo" src="../Images/nuggets.jpg" alt="Chicken nuggets" width="110"></td>
+    <td><b>Chicken Nuggets</b></td>
+    <td>Six crispy nuggets.</td>
+    <td>$4.99</td>
+  </tr>
+
+  <tr><th colspan="4" id="drinks">Drinks <a href="#top" style="color:white; font-size:12px;">(back to top)</a></th></tr>
+  <tr>
+    <td><img class="photo" src="../Images/soda.jpg" alt="Sodas" width="90"></td>
+    <td><b>Soda</b></td>
+    <td>Cola or orange, ice cold.</td>
+    <td>$1.99</td>
+  </tr>
+  <tr>
+    <td><img class="photo" src="../Images/milkshake.jpg" alt="Chocolate milkshake" width="90"></td>
+    <td><b>Milkshake</b></td>
+    <td>Thick chocolate shake with whipped cream.</td>
+    <td>$3.49</td>
+  </tr>
+
+  <tr><th colspan="4" id="desserts">Desserts <a href="#top" style="color:white; font-size:12px;">(back to top)</a></th></tr>
+  <tr>
+    <td><img class="photo" src="../Images/dessert.jpg" alt="Chocolate chip cookie" width="90"></td>
+    <td><b>Chocolate Chip Cookie</b></td>
+    <td>Soft and fresh from the oven.</td>
+    <td>$2.99</td>
+  </tr>
+</table>
+
+<h2 id="order">Place Your Order</h2>
+<p class="note">Free delivery on orders over $15. Otherwise delivery is $2.99.</p>
+
+<!-- Chapter 6: form. Chapter 10: JavaScript events and validation -->
+<form name="orderForm" method="post" action="" onsubmit="return checkOrder()">
+
+  <fieldset>
+    <legend>Your Information</legend>
+    <label for="customerName">Name:</label><br>
+    <input type="text" id="customerName" name="customerName" size="30" maxlength="40"><br>
+    <label for="phone">Phone:</label><br>
+    <input type="text" id="phone" name="phone" size="15" maxlength="12"><br>
+    <label for="address">Delivery Address:</label><br>
+    <input type="text" id="address" name="address" size="40" maxlength="60">
+  </fieldset>
+
+  <fieldset>
+    <legend>Your Meal</legend>
+    <label for="mainItem">Main item:</label>
+    <!-- Chapter 6: pull-down list -->
+    <select id="mainItem" name="mainItem" onchange="calcTotal()">
+      <option value="0">-- Choose one --</option>
+      <option value="5.99">Cheeseburger - $5.99</option>
+      <option value="6.49">Chicken Sandwich - $6.49</option>
+      <option value="3.99">Hot Dog - $3.99</option>
+      <option value="4.99">Chicken Nuggets - $4.99</option>
+    </select>
+    <br>
+    <label for="qty">Quantity:</label>
+    <input type="text" id="qty" name="qty" size="3" maxlength="2" value="1" onchange="calcTotal()">
+    <br><br>
+
+    <!-- Chapter 6: radio buttons with a default selection -->
+    <b>Size:</b><br>
+    <input type="radio" id="small" name="size" value="0" checked onclick="calcTotal()">
+    <label for="small">Small (no extra charge)</label><br>
+    <input type="radio" id="medium" name="size" value="1" onclick="calcTotal()">
+    <label for="medium">Medium (+$1.00)</label><br>
+    <input type="radio" id="large" name="size" value="2" onclick="calcTotal()">
+    <label for="large">Large (+$2.00)</label>
+    <br><br>
+
+    <!-- Chapter 6: checkboxes -->
+    <b>Add extras:</b><br>
+    <input type="checkbox" id="x0" name="extra" value="2.49" onclick="calcTotal()">
+    <label for="x0">French Fries (+$2.49)</label><br>
+    <input type="checkbox" id="x1" name="extra" value="1.99" onclick="calcTotal()">
+    <label for="x1">Soda (+$1.99)</label><br>
+    <input type="checkbox" id="x2" name="extra" value="3.49" onclick="calcTotal()">
+    <label for="x2">Milkshake (+$3.49)</label><br>
+    <input type="checkbox" id="x3" name="extra" value="2.99" onclick="calcTotal()">
+    <label for="x3">Chocolate Chip Cookie (+$2.99)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Delivery Notes</legend>
+    <!-- Chapter 6: text area -->
+    <textarea name="notes" rows="3" cols="45" maxlength="150">Leave at the door, please.</textarea>
+  </fieldset>
+
+  <p>Total: <input type="text" id="total" name="total" size="10" value="$0.00" readonly></p>
+
+  <button type="submit">Place My Order</button>
+  <button type="reset">Clear Form</button>
+</form>
+
+<div id="footer">
+  &copy; 2026 Quick Bites Express &bull; <a href="#top">Back to top</a>
+</div>
+
+</div>
+</body>
+</html>

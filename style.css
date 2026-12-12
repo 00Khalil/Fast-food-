@@ -1,0 +1,213 @@
+/* Quick Bites Express - one external style sheet used by ALL pages (Chapter 7) */
+
+body {
+  background-color: white;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page wrapper: fixed-size content (Chapter 9) */
+#wrapper {
+  width: 900px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* Multiple selectors share one style (Chapter 8) */
+h1, h2, h3 {
+  color: #b22222;
+}
+
+h1 {
+  text-align: center;
+  margin: 5px 0;
+}
+
+h2 {
+  border-bottom: 2px solid #b22222;
+  padding-bottom: 4px;
+}
+
+/* ID selector (Chapter 8) */
+#nav {
+  border: 2px solid #b22222;
+  background-color: #ffe9a8;
+  text-align: center;
+  padding: 10px;
+  margin: 10px 0 20px 0;
+}
+
+#nav a {
+  margin: 0 12px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #b22222;
+}
+
+#footer {
+  border-top: 2px solid #b22222;
+  margin-top: 25px;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Class selectors (Chapter 8) */
+.box {
+  border: 2px solid #b22222;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.center {
+  text-align: center;
+}
+
+.photo {
+  border: 3px solid #b22222;
+  padding: 5px;
+  opacity: 0.95;
+}
+
+.big-photo {
+  width: 500px;
+  height: auto;
+}
+
+.small-photo {
+  width: 130px;
+  height: auto;
+}
+
+/* Selector-specific class (Chapter 8) */
+p.note {
+  font-size: 13px;
+  color: #555555;
+}
+
+/* Pseudo classes (Chapter 8) */
+a:link {
+  color: #b22222;
+}
+
+a:visited {
+  color: #7a1616;
+}
+
+a:hover {
+  background-color: #ffe9a8;
+  color: black;
+}
+
+/* Pseudo element (Chapter 8) */
+p.intro:first-letter {
+  font-size: 28px;
+  font-weight: bold;
+  color: #b22222;
+}
+
+/* Two columns using page divisions (Chapter 9) */
+.left-col {
+  float: left;
+  width: 520px;
+}
+
+.right-col {
+  float: right;
+  width: 340px;
+}
+
+.clear {
+  clear: both;
+}
+
+/* Lists (Chapter 4) */
+ul {
+  list-style-type: square;
+}
+
+dt {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* Tables (Chapter 5) */
+table {
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+th {
+  background-color: #b22222;
+  color: white;
+  padding: 8px 14px;
+}
+
+td {
+  padding: 8px 14px;
+}
+
+table.menu td {
+  border: 1px solid #b22222;
+}
+
+table.hours tr.stripe {
+  background-color: #ffe9a8;
+}
+
+caption {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 6px;
+}
+
+/* Forms (Chapter 6) */
+fieldset {
+  border: 2px solid #b22222;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+legend {
+  font-weight: bold;
+  color: #b22222;
+}
+
+input, select, textarea {
+  margin: 3px 0;
+}
+
+button {
+  padding: 8px 16px;
+  font-weight: bold;
+}
+
+/* Fixed-size scrolling box (Chapter 9) */
+.scrollbox {
+  width: 100%;
+  height: 260px;
+  overflow: scroll;
+  border: 2px solid #b22222;
+  padding: 8px;
+}
+
+.comment {
+  border-bottom: 1px solid #cccccc;
+  padding: 6px 0;
+}
+
+#total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #b22222;
+}
+
+#message {
+  border: 2px solid green;
+  padding: 10px;
+  margin-top: 10px;
+  display: none;
+}
